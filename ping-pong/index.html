@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>بينج بونج</title>
+<meta name="claude:search" content="A 3D ping-pong (table tennis) game in Arabic for phones. The player drags a finger to move the paddle and swipes to aim and hit harder, against a computer opponent at three levels or in an endless rally challenge. Bright sports hall with a blue table, coral floor and flip-card scoreboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#d9553b">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="طاولة بينج بونج"></canvas>
+
+<div id="hud" hidden>
+  <div id="board">
+    <div class="side"><span>أنت</span><b class="card" id="s-player">0</b><i id="d-player"></i></div>
+    <div class="side ai"><span>الخصم</span><b class="card" id="s-ai">0</b><i id="d-ai"></i></div>
+  </div>
+  <div id="counter" hidden><b class="card" id="s-rally">0</b><span>ردّة</span></div>
+  <button id="pause" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+</div>
+<p id="call" aria-live="polite"></p>
+<p id="hint"></p>
+
+<main id="home" class="sheet">
+  <h1>بينج بونج</h1>
+  <div class="panel">
+    <div class="levels" role="radiogroup" aria-label="مستوى الخصم">
+      <button role="radio" id="lv-easy" data-level="easy">سهل</button>
+      <button role="radio" id="lv-medium" data-level="medium">وسط</button>
+      <button role="radio" id="lv-hard" data-level="hard">صعب</button>
+    </div>
+    <button class="go" id="play">العب مباراة</button>
+    <button class="alt" id="rally">تحدّي الردّات <small id="best"></small></button>
+    <button class="quiet" id="sound"></button>
+  </div>
+</main>
+
+<section id="paused" class="sheet dim" hidden>
+  <div class="panel">
+    <h2>وقفة قصيرة</h2>
+    <button class="go" id="resume">كمّل اللعب</button>
+    <button class="alt" id="quit">ارجع للبداية</button>
+  </div>
+</section>
+
+<section id="result" class="sheet dim" hidden>
+  <div class="panel">
+    <h2 id="r-title"></h2>
+    <p id="r-score" dir="rtl"></p>
+    <p id="r-note"></p>
+    <button class="go" id="again">العب مرة تانية</button>
+    <button class="alt" id="back">ارجع للبداية</button>
+  </div>
+</section>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

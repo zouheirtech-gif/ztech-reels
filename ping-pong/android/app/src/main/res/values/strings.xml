@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">بينج بونج</string>
+    <string name="title_activity_main">بينج بونج</string>
+    <string name="package_name">com.ztech.pingpong</string>
+    <string name="custom_url_scheme">com.ztech.pingpong</string>
+</resources>
