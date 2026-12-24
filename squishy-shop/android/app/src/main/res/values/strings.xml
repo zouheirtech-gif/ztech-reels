@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">محل السكويشي</string>
+    <string name="title_activity_main">محل السكويشي</string>
+    <string name="package_name">com.ztech.squishyshop</string>
+    <string name="custom_url_scheme">com.ztech.squishyshop</string>
+</resources>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>محل السكويشي</title>
+<meta name="claude:search" content="A 3D squishy toy shop game in Arabic for phones. Customers come to the counter and order a stretchy dough ball by shape, colour and filling; the player builds it, pumps it to size, squeezes it with a finger to test it and sells it, then spends the coins on new shapes and colours. There is also a free play mode for squeezing. Bubblegum pink toy shop look.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#ff9dbd">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="محل السكويشي"></canvas>
+
+<div id="hud" hidden>
+  <div class="tag coins"><i></i><b id="coins">0</b></div>
+  <div class="tag" id="day-tag"></div>
+  <button id="pause" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+</div>
+<div id="bubble" hidden><img id="want" alt=""><p id="want-text"></p><div id="wait"><i></i></div></div>
+<p id="call" aria-live="polite"></p>
+
+<section id="bench" hidden>
+  <div id="steps"></div>
+  <div id="work"></div>
+</section>
+
+<main id="home" class="sheet">
+  <h1>محل<br>السكويشي</h1>
+  <div class="panel">
+    <button class="go" id="open"></button>
+    <div class="two"><button class="alt" id="store">جهّز المحل</button><button class="alt" id="free">اعصر وتسلّى</button></div>
+    <button class="quiet" id="sound"></button>
+  </div>
+</main>
+
+<section id="shop" class="sheet full" hidden>
+  <header><h2>جهّز المحل</h2><div class="tag coins"><i></i><b id="purse">0</b></div></header>
+  <div id="goods"></div>
+  <button class="go" id="shop-done">خلص</button>
+</section>
+
+<section id="paused" class="sheet dim" hidden><div class="panel">
+  <h2>وقفة قصيرة</h2>
+  <button class="go" id="resume">كمّل</button>
+  <button class="alt" id="quit">سكّر المحل وارجع</button>
+</div></section>
+
+<section id="result" class="sheet dim" hidden><div class="panel">
+  <h2 id="r-title"></h2>
+  <strong id="r-sum"></strong>
+  <dl id="r-list"></dl>
+  <button class="go" id="r-shop">جهّز المحل لبكرا</button>
+  <button class="alt" id="r-home">ارجع للبداية</button>
+</div></section>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
