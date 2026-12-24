@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>رماية</title>
+<meta name="claude:search" content="A 3D target-shooting range game in Arabic for phones. The player holds a finger down to look through the scope, drags to aim and lets go to fire ten shots at a paper target, and gets a percentage for every shot and for the whole round. Five stages: near, far, moving, windy and pop-up targets, set in sunny pine hills.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#8fd0dc">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="ميدان الرماية"></canvas>
+<div id="scope"><svg viewBox="-100 -100 200 200" aria-hidden="true">
+  <path d="M-98 0H-9M9 0H98M0-98V-9M0 9V98"/><path class="thick" d="M-98 0H-56M56 0H98M0 56V98M0-98V-56"/><circle r="1.7"/>
+  <circle id="breath" r="93" pathLength="100"/></svg></div>
+
+<div id="hud" hidden>
+  <div id="total"><b id="pct">0%</b><span id="stage-name"></span></div>
+  <div id="card"><svg id="face" viewBox="-110 -110 220 220" aria-hidden="true"></svg></div>
+  <button id="pause" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+  <div id="wind" hidden><svg viewBox="0 0 60 24" aria-hidden="true"><path d="M4 12h46M38 3l13 9-13 9"/></svg><span id="wind-v"></span></div>
+</div>
+<p id="call" aria-live="polite"></p>
+<div id="low"><p id="hint"></p><div id="ammo" aria-label="الطلقات"></div></div>
+
+<main id="home" class="sheet">
+  <h1>رماية</h1>
+  <div class="panel">
+    <div id="stages"></div>
+    <button class="quiet" id="sound"></button>
+  </div>
+</main>
+
+<section id="paused" class="sheet dim" hidden><div class="panel">
+  <h2>وقفة قصيرة</h2>
+  <button class="go" id="resume">كمّل</button>
+  <button class="alt" id="quit">ارجع للمراحل</button>
+</div></section>
+
+<section id="result" class="sheet dim" hidden><div class="panel">
+  <p id="r-title"></p>
+  <strong id="r-pct"></strong>
+  <svg id="r-face" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+  <p id="r-note"></p>
+  <button class="go" id="next">المرحلة الجاي</button>
+  <button class="alt" id="again">عيد المرحلة</button>
+  <button class="quiet" id="back">ارجع للمراحل</button>
+</div></section>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
